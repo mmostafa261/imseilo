@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ismailo is Turning Two! 🎂🏎️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9e6;
+      --dot-color: #f4df9e;
+      --primary-blue: #1e88e5;
+      --primary-red: #e53935;
+      --primary-yellow: #fbc02d;
+      --primary-orange: #fb8c00;
+      --primary-purple: #7b1fa2;
+      --text-dark: #2c3e50;
+      --text-muted: #607d8b;
+      --card-bg: #ffffff;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .big-num, .hero-number, .time-val, .event-date {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* زر الصوت */
+    .audio-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .audio-btn:hover { transform: scale(1.08); }
+
+    /* كانفاس الكونفيتي */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* شاشة الفتح (الظرف) */
+    .opening-screen {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(145deg, #ffffff, #fff5d6);
+      border: 4px solid var(--primary-yellow);
+      border-radius: 28px;
+      padding: 50px 24px 36px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(251, 192, 45, 0.25);
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--primary-red),
+        var(--primary-red) 16px,
+        #fff 16px,
+        #fff 32px,
+        var(--primary-blue) 32px,
+        var(--primary-blue) 48px,
+        #fff 48px,
+        #fff 64px
+      );
+      clip-path: polygon(0 0, 100% 0, 50% 65%);
+      opacity: 0.9;
+    }
+
+    .tap-btn {
+      position: relative;
+      margin: 24px auto 20px;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      background: linear-gradient(135deg, var(--primary-blue), #1565c0);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(30, 136, 229, 0.4);
+      animation: pulse 1.8s infinite;
+      transition: transform 0.2s ease;
+    }
+    .tap-btn:hover { transform: scale(1.06); }
+
+    .big-num {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary-yellow);
+      text-shadow: 0 3px 0 rgba(0,0,0,0.2);
+    }
+
+    .tap-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    .opening-cars {
+      font-size: 36px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 12px;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    .delivery-text {
+      font-weight: 800;
+      color: var(--primary-red);
+      font-size: 17px;
+      letter-spacing: 0.5px;
+    }
+
+    /* البطاقة الرئيسية */
+    .invitation-wrapper {
+      width: 100%;
+      max-width: 480px;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 4px solid #fff;
+      position: relative;
+    }
+
+    /* الزينة العلوية (الأعلام) */
+    .bunting {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6px;
+      margin-bottom: 8px;
+    }
+    .flag {
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-top: 30px solid var(--primary-red);
+    }
+    .flag.blue { border-top-color: var(--primary-blue); }
+    .flag.yellow { border-top-color: var(--primary-yellow); }
+
+    /* قسم الهيرو */
+    .hero {
+      text-align: center;
+      padding: 12px 20px 24px;
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .car { font-size: 40px; }
+    .balloons-and-car {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 28px;
+    }
+
+    .hero-number {
+      font-size: 76px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary-blue);
+      text-shadow: 4px 4px 0 var(--primary-yellow);
+    }
+
+    .badge-yellow {
+      display: inline-block;
+      background: var(--primary-yellow);
+      color: #5d4037;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .child-name {
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--primary-red);
+      letter-spacing: 1.5px;
+      line-height: 1.1;
+    }
+
+    .turning-text {
+      font-size: 24px;
+      color: var(--primary-blue);
+      margin-top: 4px;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+
+    /* العد التنازلي */
+    .countdown-box {
+      background: #f8fbff;
+      margin: 0 18px 20px;
+      padding: 18px 14px;
+      border-radius: 22px;
+      border: 2px dashed #bbdefb;
+      text-align: center;
+    }
+
+    .section-mini-title {
+      font-size: 15px;
+      color: var(--primary-blue);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-card {
+      padding: 10px 4px;
+      border-radius: 14px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .time-card.blue { background: var(--primary-blue); }
+    .time-card.red { background: var(--primary-red); }
+    .time-card.yellow { background: var(--primary-yellow); color: #3e2723; }
+    .time-card.orange { background: var(--primary-orange); }
+
+    .time-val {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .time-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+    }
+
+    /* التاريخ والمكان */
+    .details-card {
+      margin: 0 18px 24px;
+      padding: 20px 16px;
+      border-radius: 22px;
+      background: #fffdf5;
+      border: 2px solid #ffe082;
+      text-align: center;
+    }
+
+    .event-date {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary-red);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .event-date .divider { color: var(--primary-yellow); }
+
+    .details-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .detail-item { flex: 1; }
+    .detail-divider {
+      width: 2px;
+      height: 55px;
+      background: #ffe082;
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-size: 20px;
+    }
+    .icon-circle.pink { background: #fce4ec; }
+    .icon-circle.purple { background: #f3e5f5; }
+
+    .detail-main {
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .detail-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .maps-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--primary-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .maps-btn:hover {
+      background: #1565c0;
+      transform: translateY(-2px);
+    }
+
+    /* جدول الحفلة (Timeline) */
+    .schedule-section {
+      padding: 0 18px 24px;
+    }
+
+    .schedule-title {
+      text-align: center;
+      font-size: 22px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      border-left: 3px dashed #cfd8dc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item { position: relative; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -28px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .timeline-dot.blue { background: var(--primary-blue); }
+    .timeline-dot.yellow { background: var(--primary-yellow); }
+    .timeline-dot.purple { background: var(--primary-purple); }
+
+    .timeline-card {
+      background: #fff;
+      border: 2px solid #eceff1;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .timeline-icon { font-size: 28px; }
+    .timeline-time {
+      font-size: 12px;
+      font-weight: 800;
+      display: block;
+    }
+    .blue-text { color: var(--primary-blue); }
+    .yellow-text { color: #d49400; }
+    .purple-text { color: var(--primary-purple); }
+
+    .timeline-content h4 {
+      font-size: 16px;
+      margin: 2px 0;
+    }
+    .timeline-content p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* RSVP */
+    .rsvp-card {
+      background: linear-gradient(135deg, #e3f2fd, #fff3e0);
+      margin: 0 18px 20px;
+      padding: 20px 16px;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .rsvp-card h3 {
+      font-size: 20px;
+      color: var(--primary-blue);
+    }
+
+    .rsvp-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 4px 0 14px;
+      font-weight: 600;
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rsvp-form input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #bbdefb;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .rsvp-form input:focus { border-color: var(--primary-blue); }
+
+    .rsvp-btn {
+      background: var(--primary-red);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(229, 57, 53, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .rsvp-btn:hover {
+      background: #c62828;
+      transform: translateY(-2px);
+    }
+
+    .rsvp-success {
+      margin-top: 12px;
+      font-weight: 800;
+      color: #2e7d32;
+      background: #e8f5e9;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    /* الفوتر */
+    .card-footer {
+      text-align: center;
+      padding: 10px 18px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .replay-btn {
+      margin-top: 12px;
+      background: transparent;
+      border: 2px solid #cfd8dc;
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .replay-btn:hover {
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+
+    /* حركات (Animations) */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- زر كتم/تشغيل الصوت -->
+  <button id="audioToggle" class="audio-btn" aria-label="Toggle Sound">🔊</button>
+
+  <!-- شاشة الفتح (الظرف / Tap to Open) -->
+  <section id="openingScreen" class="opening-screen">
+    <div class="envelope-card">
+      <div class="envelope-flap"></div>
+      <button id="openBtn" class="tap-btn">
+        <span class="big-num">2</span>
+        <span class="tap-text">TAP TO OPEN</span>
+      </button>
+      <div class="opening-cars">
+        <span>🏎️</span>
+        <span>🚗</span>
+      </div>
+      <p class="delivery-text">Special Delivery for You!</p>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي للدعوة -->
+  <main id="mainCard" class="invitation-wrapper hidden">
+    <div class="card">
+
+      <!-- الزينة العلوية (الأعلام) -->
+      <div class="bunting" aria-hidden="true">
+        <span class="flag red"></span>
+        <span class="flag blue"></span>
+        <span class="flag yellow"></span>
+        <span class="flag red"></span>
+        <span class="flag blue"></span>
+        <span class="flag yellow"></span>
+        <span class="flag red"></span>
+        <span class="flag blue"></span>
+      </div>
+
+      <!-- قسم الهيرو -->
+      <header class="hero">
+        <div class="hero-art">
+          <div class="car">🏎️</div>
+          <div class="hero-number">2</div>
+          <div class="balloons-and-car">
+            <span>🎈</span>
+            <span>🚗</span>
+            <span>🎁</span>
+          </div>
+        </div>
+
+        <span class="badge-yellow">READY, SET, GO!</span>
+        <h1 class="child-name">ISMAILO</h1>
+        <h2 class="turning-text">IS TURNING TWO!</h2>
+        <p class="sub-text">JOIN US FOR A PAW-TY</p>
+      </header>
+
+      <!-- قسم العد التنازلي -->
+      <section class="countdown-box">
+        <h3 class="section-mini-title">COUNTDOWN TO THE RACE!</h3>
+        <div class="countdown-grid">
+          <div class="time-card blue">
+            <span id="days" class="time-val">00</span>
+            <span class="time-label">DAYS</span>
+          </div>
+          <div class="time-card red">
+            <span id="hours" class="time-val">00</span>
+            <span class="time-label">HOURS</span>
+          </div>
+          <div class="time-card yellow">
+            <span id="minutes" class="time-val">00</span>
+            <span class="time-label">MINS</span>
+          </div>
+          <div class="time-card orange">
+            <span id="seconds" class="time-val">00</span>
+            <span class="time-label">SECS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم التاريخ والمكان -->
+      <section class="details-card">
+        <div class="event-date">
+          <span>JAN</span>
+          <span class="divider">|</span>
+          <span>8</span>
+          <span class="divider">|</span>
+          <span>2027</span>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="icon-circle pink">🕒</div>
+            <p class="detail-main">AT SEVEN<br />O'CLOCK</p>
+            <p class="detail-sub">7:00 PM</p>
+          </div>
+
+          <div class="detail-divider"></div>
+
+          <div class="detail-item">
+            <div class="icon-circle purple">📍</div>
+            <p class="detail-main">367, DAR MISR,<br />AL-ANDALUS</p>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=29.9697507,31.5226829" target="_blank" rel="noopener noreferrer" class="maps-btn">
+          📍 Open in Google Maps
+        </a>
+      </section>
+
+      <!-- قسم جدول الحفلة (Timeline) -->
+      <section class="schedule-section">
+        <h3 class="schedule-title">🏁 Party Schedule 🏁</h3>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot blue"></div>
+            <div class="timeline-card">
+              <div class="timeline-icon">🚙</div>
+              <div class="timeline-content">
+                <span class="timeline-time blue-text">7:00 PM</span>
+                <h4>Arrival &amp; Welcome</h4>
+                <p>Pick up your party hats &amp; snap some photos!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot yellow"></div>
+            <div class="timeline-card">
+              <div class="timeline-icon">🎈</div>
+              <div class="timeline-content">
+                <span class="timeline-time yellow-text">7:45 PM</span>
+                <h4>Photos &amp; Play</h4>
+                <p>Music, bubbles, dancing &amp; toddler races!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot purple"></div>
+            <div class="timeline-card">
+              <div class="timeline-icon">🎂</div>
+              <div class="timeline-content">
+                <span class="timeline-time purple-text">8:30 PM</span>
+                <h4>Cake Cutting &amp; Paw-ty!</h4>
+                <p>Make a wish with Ismailo &amp; enjoy sweet treats!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم تأكيد الحضور (RSVP) -->
+      <section class="rsvp-card">
+        <h3>Are You Ready to Celebrate?</h3>
+        <p class="rsvp-sub">Let us know if you're zooming over!</p>
+
+        <form id="rsvpForm" class="rsvp-form">
+          <input type="text" id="guestName" placeholder="Your name (optional)" />
+          <button type="submit" class="rsvp-btn">🎉 Count Me In! Yes, I'm Coming!</button>
+        </form>
+        <p id="rsvpMessage" class="rsvp-success hidden"></p>
+      </section>
+
+      <!-- الفوتر -->
+      <footer class="card-footer">
+        <p>Can't wait to celebrate with you! ❤️</p>
+        <button id="replayBtn" class="replay-btn">🔄 Replay Opening</button>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const openingScreen = document.getElementById('openingScreen');
+    const mainCard = document.getElementById('mainCard');
+    const audioToggle = document.getElementById('audioToggle');
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpMessage = document.getElementById('rsvpMessage');
+    const guestNameInput = document.getElementById('guestName');
+
+    let soundEnabled = true;
+
+    // تشغيل نغمة احتفالية بسيطة عبر Web Audio API (بدون الحاجة لملف صوت خارجي)
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.1);
+          osc.stop(ctx.currentTime + i * 0.1 + 0.35);
+        });
+      } catch (e) {
+        // المتصفح قد يمنع الصوت في بعض الحالات
+      }
+    }
+
+    audioToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      audioToggle.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    // الكونفيتي
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#1e88e5', '#e53935', '#fbc02d', '#fb8c00', '#7b1fa2', '#43a047'];
+      confettiPieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 4 + 2.5,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 8 - 4
+      }));
+
+      if (animId) cancelAnimationFrame(animId);
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        confettiPieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          if (p.y < canvas.height + 20) active = true;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (active) {
+          animId = requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    // فتح الدعوة
+    openBtn.addEventListener('click', () => {
+      openingScreen.classList.add('hidden');
+      mainCard.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playChime();
+      launchConfetti();
+    });
+
+    // إعادة تشغيل الافتتاحية
+    replayBtn.addEventListener('click', () => {
+      mainCard.classList.add('hidden');
+      openingScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // العد التنازلي (8 يناير 2027 الساعة 7:00 مساءً)
+    const eventDate = new Date('January 8, 2027 19:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // تأكيد الحضور (RSVP)
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = guestNameInput.value.trim();
+      rsvpMessage.textContent = name
+        ? `Yay! Can't wait to see you, ${name}! 🎉🏎️`
+        : `Yay! You're on the list! See you at the paw-ty! 🎉🏎️`;
+      rsvpMessage.classList.remove('hidden');
+      rsvpForm.classList.add('hidden');
+      playChime();
+      launchConfetti();
+      const guestLabel = name || "A guest";
+
+      try {
+        const res = await fetch("/rsvp", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: `${guestLabel} is Coming!`,
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch (err) {
+        console.error("Failed to send Telegram RSVP:", err);
+      }
+    });
+  </script>
+</body>
+</html>
